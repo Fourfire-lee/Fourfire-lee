@@ -1,0 +1,72 @@
+name: Update 3D Contribution Skyline
+
+on:
+  # 默认每 6 小时自动刷新一次（UTC 时间），分钟避开整点拥堵；想改成“每天一次”就改成 '17 0 * * *'（北京时间 08:17）
+  schedule:
+    - cron: '17 */6 * * *'
+  # 手动刷新：仓库页面 -> Actions -> Update 3D Contribution Skyline -> Run workflow
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tools/skyline3d/requirements.txt
+
+      - name: Install Chromium for Three.js WebGL rendering
+        run: |
+          python -m playwright install --with-deps chromium
+
+      - name: Fetch contributions and render PNGs + GIFs
+        env:
+          # 默认使用仓库自带 GITHUB_TOKEN（公开仓库 Actions 免费），能画公开贡献。
+          # 若你在仓库 Settings -> Secrets and variables -> Actions 里添加了 PROFILE_3D_TOKEN（有 repo 权限的 PAT），
+          # 会自动把私有仓库默认分支提交计数合并进 3D 图（不公开仓库名，不影响原生公开日历）。
+          PROFILE_3D_TOKEN: ${{ secrets.PROFILE_3D_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+          PROFILE_REPO_FULL: ${{ github.repository }}
+          SKYLINE_STYLE: tokyo
+          INCLUDE_PRIVATE_COMMITS: auto
+          EXCLUDE_PRIVATE_REPOS: ''
+          SKYLINE_PURGE_CAMO: '0'
+        run: |
+          python tools/skyline3d/update.py
+
+      - name: Commit and push updated images (only when changed)
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/skyline3d/skyline-light.png assets/skyline3d/skyline-dark.png assets/skyline3d/skyline-light.gif assets/skyline3d/skyline-dark.gif
+          if git diff --cached --quiet; then
+            echo "No visual change, skipping commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: refresh 3D contribution skyline [skip ci]"
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Purge GitHub Camo image cache for immediate refresh
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: |
+          python tools/skyline3d/purge_camo.py || true

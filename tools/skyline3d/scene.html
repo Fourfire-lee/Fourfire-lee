@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script type="importmap">
+{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}
+</script>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  #card { position: relative; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Liberation Sans", sans-serif; }
+  #viewport { position: absolute; left: 0; right: 0; top: 78px; bottom: 28px; }
+  #title { position: absolute; left: 40px; top: 26px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  #subtitle { position: absolute; left: 40px; top: 56px; font-size: 14px; font-weight: 400; }
+  #legend { position: absolute; right: 40px; top: 30px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  #swatches { display: inline-flex; gap: 4px; margin: 0 3px; }
+  .sw { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
+  #footer { position: absolute; left: 40px; bottom: 8px; font-size: 12px; font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="card">
+  <div id="title"></div>
+  <div id="subtitle"></div>
+  <div id="legend"><span>Less</span><span id="swatches"></span><span>More</span></div>
+  <div id="viewport"></div>
+  <div id="footer"></div>
+</div>
+<script type="module">
+import { createSkyline, decorateCard } from './core.js';
+
+window.__buildScene = async function(data, opts) {
+  const host = document.getElementById('viewport');
+  host.innerHTML = '';
+  const params = opts.params || {};
+  const width = opts.width;
+  const height = opts.height;
+  const res = await createSkyline({
+    styleName: opts.styleName,
+    modeName: opts.modeName,
+    width,
+    height: height - 106,
+    params,
+    host,
+    data,
+  });
+  decorateCard({
+    width,
+    height,
+    theme: res.theme,
+    stats: res.stats,
+    transparentBg: res.transparentBg,
+  });
+  window.__bg = res.theme.bg;
+  window.__setYaw = function(yaw) { res.placeCamera(yaw, parseFloat(params.elev ?? '30')); };
+  return { bg: res.theme.bg, total: res.stats.total, active: res.stats.active, peak: res.stats.peak };
+};
+window.__READY = true;
+</script>
+</body>
+</html>

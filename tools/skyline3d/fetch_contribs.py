@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Fetch GitHub contribution calendar (GraphQL) and optionally merge private default-branch commits (REST).
+"""Fetch GitHub contribution calendar (GraphQL) for a multi-year range and optionally merge private commits.
 
 Privacy by design:
 - Only integer per-day counts leave this script. Repository names, commit messages and SHAs are never stored in cells data.
 - Private repo commits are only added when GraphQL is not already reporting restricted contributions (prevents double counting).
+- Display window starts at SKYLINE_START_DATE (default 2025-06-01) so 2025 and 2026 both show up in the 3D skyline.
 """
 import os
 import sys
@@ -46,7 +47,6 @@ def http_json(url, token, method="GET", payload=None, retries=4):
             last_err = e
             code = getattr(e, "code", None)
             if code in (401, 403, 404) and attempt == 0:
-                # Still retry once for rate-limited 403, but fail fast on hard auth/perm errors after 2 tries
                 if code in (401, 404):
                     raise
             time.sleep(1.5 * (attempt + 1))
@@ -70,13 +70,8 @@ def parse_iso_utc(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
-def fetch_data(login):
-    token, token_src = pick_token()
-    now_utc = datetime.now(timezone.utc)
-    from_dt = (now_utc - timedelta(days=364)).replace(hour=0, minute=0, second=0, microsecond=0)
-    from_iso = from_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-    to_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-
+def fetch_graphql_daily(login, token, start_date, end_date):
+    """Query contributionsCollection year by year (API limit: 1 year per query)."""
     query = """
     query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
@@ -90,82 +85,110 @@ def fetch_data(login):
       }
     }
     """
-    gql = http_json(GRAPHQL_URL, token, method="POST", payload={
-        "query": query,
-        "variables": {"login": login, "from": from_iso, "to": to_iso},
-    })
-    if "errors" in gql:
-        raise RuntimeError(f"GraphQL errors: {gql['errors']}")
-    user = (gql.get("data") or {}).get("user")
-    if not user:
-        raise RuntimeError(f"GitHub user not found: {login}")
-
-    cc = user["contributionsCollection"]
-    cal = cc["contributionCalendar"]
-    restricted = cc.get("restrictedContributionsCount") or 0
-    gh_weeks = cal["weeks"]
-    weeks_count = len(gh_weeks)
-
     daily = {}
-    weeks_out = []
-    cells = []
-    for w_idx, wk in enumerate(gh_weeks):
-        days = wk["contributionDays"]
-        weeks_out.append({"days": [{"date": d["date"]} for d in days]})
-        for d in days:
-            ds = d["date"]
-            c = int(d["contributionCount"])
-            daily[ds] = c
-            dt = date.fromisoformat(ds)
-            row = (dt.weekday() + 1) % 7  # 0=Sunday .. 6=Saturday (GitHub calendar rows)
-            cells.append({"date": ds, "w": w_idx, "row": row, "count": c, "level": 0})
+    restricted_total = 0
+    total_reported = 0
+    cur = start_date
+    chunks = []
+    while cur <= end_date:
+        chunk_end = min(end_date, date(cur.year, 12, 31))
+        chunks.append((cur, chunk_end))
+        cur = chunk_end + timedelta(days=1)
 
-    public_total = sum(daily.values())
+    for cs, ce in chunks:
+        gql = http_json(GRAPHQL_URL, token, method="POST", payload={
+            "query": query,
+            "variables": {
+                "login": login,
+                "from": cs.strftime("%Y-%m-%dT00:00:00Z"),
+                "to": ce.strftime("%Y-%m-%dT23:59:59Z"),
+            },
+        })
+        if "errors" in gql:
+            raise RuntimeError(f"GraphQL errors: {gql['errors']}")
+        user = (gql.get("data") or {}).get("user")
+        if not user:
+            raise RuntimeError(f"GitHub user not found: {login}")
+        cc = user["contributionsCollection"]
+        cal = cc["contributionCalendar"]
+        restricted_total += int(cc.get("restrictedContributionsCount") or 0)
+        total_reported += int(cal.get("totalContributions") or 0)
+        for wk in cal["weeks"]:
+            for d in wk["contributionDays"]:
+                daily[d["date"]] = int(d["contributionCount"])
+    return daily, restricted_total, total_reported
+
+
+def fetch_data(login):
+    token, token_src = pick_token()
+    now_utc = datetime.now(timezone.utc)
+    end_date = now_utc.date()
+    start_str = os.environ.get("SKYLINE_START_DATE", "2025-06-01").strip() or "2025-06-01"
+    start_date = date.fromisoformat(start_str)
+
+    # Align chart start to Sunday (GitHub contribution grid row 0 = Sunday)
+    aligned_start = start_date - timedelta(days=(start_date.weekday() + 1) % 7)
+
+    daily, restricted_total, total_reported = fetch_graphql_daily(login, token, aligned_start, end_date)
+
+    public_total = sum(v for k, v in daily.items() if aligned_start.isoformat() <= k <= end_date.isoformat())
     private_added = 0
     priv_mode = os.environ.get("INCLUDE_PRIVATE_COMMITS", "auto").strip().lower()
     exclude_names = {x.strip() for x in os.environ.get("EXCLUDE_PRIVATE_REPOS", "").split(",") if x.strip()}
 
     if priv_mode in ("0", "false", "no", "off"):
         print("[fetch] INCLUDE_PRIVATE_COMMITS=0 -> public GraphQL calendar only.")
-    elif restricted > 0:
-        print(f"[fetch] GraphQL already includes restricted contributions ({restricted}); skip REST private commits to avoid double counting.")
+    elif restricted_total > 0:
+        print(f"[fetch] GraphQL already includes restricted contributions ({restricted_total}); skip REST private commits to avoid double counting.")
     else:
         try:
             repos = rest_paged("/user/repos?affiliation=owner,collaborator&sort=pushed", token, max_pages=10)
             priv_repos = [r for r in repos if r.get("private") and r.get("default_branch") and r.get("full_name") not in exclude_names]
             print(f"[fetch] Token source={token_src}; found {len(priv_repos)} private repos accessible (after exclusions).")
             seen_sha = set()
-            by_repo_summary = []
+            from_iso = aligned_start.strftime("%Y-%m-%dT00:00:00Z")
+            to_iso = end_date.strftime("%Y-%m-%dT23:59:59Z")
             for r in priv_repos:
                 q = urllib.parse.urlencode({
                     "sha": r["default_branch"],
                     "author": login,
                     "since": from_iso,
+                    "until": to_iso,
                 })
                 commits = rest_paged(f"/repos/{r['full_name']}/commits?{q}", token, max_pages=40)
-                cnt = 0
                 for item in commits:
                     sha = item.get("sha")
                     if not sha or sha in seen_sha:
                         continue
                     seen_sha.add(sha)
-                    dstr_iso = item["commit"]["author"]["date"]
-                    ds = parse_iso_utc(dstr_iso).date().isoformat()
-                    if ds not in daily:
-                        continue  # outside displayed 365-day window
-                    daily[ds] += 1
-                    cnt += 1
-                private_added += cnt
-                by_repo_summary.append(cnt)
-            print(f"[fetch] Added {private_added} unique private commits across {len(priv_repos)} private repos (repo names kept in memory only, not written to disk).")
+                    ds = parse_iso_utc(item["commit"]["author"]["date"]).date().isoformat()
+                    if aligned_start.isoformat() <= ds <= end_date.isoformat():
+                        daily[ds] = daily.get(ds, 0) + 1
+                        private_added += 1
+            print(f"[fetch] Added {private_added} unique private commits across {len(priv_repos)} private repos (names not written to disk).")
         except Exception as e:
             print(f"[fetch] WARN: private REST merge unavailable ({e}); continuing with public GraphQL data only.")
 
-    # Merge daily map back into cells
-    for cell in cells:
-        cell["count"] = daily[cell["date"]]
+    # Build contiguous Sunday-aligned weeks and cells for every date in range
+    weeks_out = []
+    cells = []
+    w_idx = 0
+    cur = aligned_start
+    while cur <= end_date:
+        wk_days = []
+        for row in range(7):
+            dt = cur + timedelta(days=row)
+            if dt > end_date:
+                break
+            ds = dt.isoformat()
+            c = int(daily.get(ds, 0))
+            wk_days.append({"date": ds})
+            cells.append({"date": ds, "w": w_idx, "row": row, "count": c, "level": 0})
+        weeks_out.append({"days": wk_days})
+        w_idx += 1
+        cur += timedelta(days=7)
 
-    # Rank-quartile levels among active days -> guarantees healthy color jitter across L1-L4
+    # Rank-quartile levels among active days -> guarantees healthy colour jitter across L1-L4 in the 3D view
     active_pairs = sorted((c["count"], c["date"]) for c in cells if c["count"] > 0)
     n = len(active_pairs)
     level_by_date = {}
@@ -175,29 +198,27 @@ def fetch_data(login):
     for cell in cells:
         cell["level"] = level_by_date.get(cell["date"], 0)
 
-    active_counts = sorted(c for c in daily.values() if c > 0)
-    peak = max(daily.values()) if daily else 0
+    active_counts = sorted(c["count"] for c in cells if c["count"] > 0)
+    peak = max(active_counts) if active_counts else 0
     scale_peak = peak
     if n >= 8:
-        # Use 92nd percentile of active days for bar-height normalization so a single outlier day doesn't flatten others
         p92 = active_counts[min(len(active_counts) - 1, int(len(active_counts) * 0.92))]
         scale_peak = max(4, p92)
 
-    all_dates = sorted(daily.keys())
     stats = {
-        "total": int(sum(daily.values())),
-        "active": int(sum(1 for c in daily.values() if c > 0)),
+        "total": int(sum(c["count"] for c in cells)),
+        "active": int(n),
         "peak": int(peak),
         "scalePeak": int(scale_peak),
-        "weeks": int(weeks_count),
-        "firstDate": all_dates[0],
-        "lastDate": all_dates[-1],
+        "weeks": int(len(weeks_out)),
+        "firstDate": cells[0]["date"] if cells else aligned_start.isoformat(),
+        "lastDate": cells[-1]["date"] if cells else end_date.isoformat(),
         "publicTotal": int(public_total),
         "privateAdded": int(private_added),
     }
     print(f"[fetch] Summary: total={stats['total']} (public={public_total}, privateAdded={private_added}), "
-          f"active={stats['active']}, peak={peak}, scalePeak={scale_peak}, weeks={weeks_count}, "
-          f"range={all_dates[0]}..{all_dates[-1]}")
+          f"active={stats['active']}, peak={peak}, scalePeak={scale_peak}, weeks={stats['weeks']}, "
+          f"range={stats['firstDate']}..{stats['lastDate']}")
     return {"stats": stats, "cells": cells, "weeks": weeks_out}
 
 

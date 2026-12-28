@@ -56,7 +56,7 @@ Merged and open pull requests to real AI / agent projects.
   </picture>
 </p>
 
-<p align="center"><sub>True 3D daily contribution blocks — orthographic projection, GitHub calendar layout, Tokyo Night sage palette.</sub></p>
+<p align="center"><sub>True 3D daily contribution blocks — orthographic projection, Jun 2025 – Dec 2026, Tokyo Night sage palette.</sub></p>
 
 ---
 

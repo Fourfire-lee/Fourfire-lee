@@ -54,22 +54,27 @@ function shortMonth(iso) {
 
 export function buildMonths(weeks, gridW, STEP) {
   // One label per month at the first week index where that month appears.
+  // Multi-year charts add the year to the first label and every January.
   const seen = new Map();
   for (let w = 0; w < weeks.length; w++) {
     for (const d of weeks[w].days) {
       const ym = d.date.slice(0, 7);
-      if (!seen.has(ym)) seen.set(ym, { label: shortMonth(d.date), w });
+      if (!seen.has(ym)) seen.set(ym, { date: d.date, w });
     }
   }
-  const sorted = [...seen.entries()].sort((a, b) => a[1].w - b[1].w);
+  const sorted = [...seen.values()].sort((a, b) => a.w - b.w);
   const out = [];
   for (let i = 0; i < sorted.length; i++) {
-    const [, m] = sorted[i];
+    const m = sorted[i];
     // Prefer the full upcoming month over a tiny 1-4 day tail stub of the previous month
     if (out.length > 0 && m.w - out[out.length - 1].w < 2) {
       out.pop();
     }
-    out.push({ label: m.label, w: m.w, x: m.w * STEP - gridW / 2 + STEP / 2 });
+    const monthIdx = parseInt(m.date.slice(5, 7), 10) - 1;
+    const yearShort = m.date.slice(2, 4);
+    const withYear = out.length === 0 || monthIdx === 0;
+    const label = withYear ? `${MONTH_EN[monthIdx]} '${yearShort}` : MONTH_EN[monthIdx];
+    out.push({ label, w: m.w, x: m.w * STEP - gridW / 2 + STEP / 2 });
   }
   return out;
 }
@@ -334,7 +339,7 @@ export function decorateCard({ width, height, theme, stats, transparentBg }) {
   document.getElementById('subtitle').style.color = theme.label;
   document.getElementById('legend').style.color = theme.label;
   document.getElementById('footer').style.color = theme.footer;
-  document.getElementById('title').textContent = `${stats.total.toLocaleString('en-US')} contributions in the last year`;
+  document.getElementById('title').textContent = `${stats.total.toLocaleString('en-US')} contributions`;
   document.getElementById('subtitle').textContent =
     `Fourfire  ·  ${shortMonth(stats.firstDate)} ${stats.firstDate.slice(0, 4)} – ${shortMonth(stats.lastDate)} ${stats.lastDate.slice(0, 4)}  ·  ${stats.active} active days  ·  best day ${stats.peak}`;
   document.getElementById('footer').textContent = 'github.com/Fourfire-lee';

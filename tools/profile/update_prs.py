@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Refresh the README list of open-source projects with open/merged PRs.
+"""Refresh the README list of open-source projects with merged PRs.
 
 The README only lists project names (no PR numbers, statuses or descriptions).
-AI Agent / MCP projects are placed first, followed by AI/LLM infrastructure and
-developer tools. Projects are de-duplicated.
+Only merged pull requests to external projects are included. AI Agent / MCP
+projects are placed first, followed by AI/LLM infrastructure and developer
+tools. Projects are de-duplicated.
 """
 import json
 import os
@@ -125,11 +126,11 @@ def fetch_projects(login, token):
     for node in nodes:
         if not node:
             continue
-        if not (node.get("merged") or (node.get("state") or "").upper() == "OPEN"):
+        if not node.get("merged"):
             continue
         repo_obj = node.get("repository") or {}
         repo = (repo_obj.get("nameWithOwner") or "").strip()
-        if not repo:
+        if not repo or repo.lower().startswith(f"{login.lower()}/"):
             continue
         created = node.get("createdAt") or ""
         prev = by_repo.get(repo)
@@ -180,7 +181,7 @@ def main():
 
     projects = fetch_projects(login, token)
     if not projects:
-        raise SystemExit("[prs] No open/merged PR projects returned; leaving README untouched.")
+        raise SystemExit("[prs] No merged PR projects returned; leaving README untouched.")
 
     body = build_markdown(projects)
     text = readme_path.read_text(encoding="utf-8")

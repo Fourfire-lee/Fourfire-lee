@@ -22,41 +22,18 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 **AI Agents & MCP**
 
 - [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go)
-- [theagentrouter/agent-router](https://github.com/theagentrouter/agent-router)
-- [modelcontextprotocol/rust-sdk](https://github.com/modelcontextprotocol/rust-sdk)
-- [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI)
-- [trpc-group/trpc-agent-go](https://github.com/trpc-group/trpc-agent-go)
 - [bytedance/deer-flow](https://github.com/bytedance/deer-flow)
-- [aaif-goose/goose](https://github.com/aaif-goose/goose)
-- [charmbracelet/crush](https://github.com/charmbracelet/crush)
-- [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill)
-- [executeautomation/mcp-playwright](https://github.com/executeautomation/mcp-playwright)
 - [Mai-with-u/MaiBot](https://github.com/Mai-with-u/MaiBot)
 - [oumi-ai/oumi](https://github.com/oumi-ai/oumi)
-- [icip-cas/PPTAgent](https://github.com/icip-cas/PPTAgent)
-- [jeremylongshore/tons-of-skills-marketplace](https://github.com/jeremylongshore/tons-of-skills-marketplace)
 
 **AI / LLM Infrastructure**
 
-- [neuml/txtai](https://github.com/neuml/txtai)
-- [huggingface/candle](https://github.com/huggingface/candle)
-- [docling-project/docling](https://github.com/docling-project/docling)
-- [qdrant/qdrant](https://github.com/qdrant/qdrant)
-- [tbphp/gpt-load](https://github.com/tbphp/gpt-load)
-- [QuantumNous/new-api](https://github.com/QuantumNous/new-api)
 - [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt)
-- [router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)
-- [traceloop/openllmetry](https://github.com/traceloop/openllmetry)
 - [miurla/morphic](https://github.com/miurla/morphic)
 
 **Developer Tools**
 
-- [Fourfire-lee/profile-lab](https://github.com/Fourfire-lee/profile-lab)
-- [denizsafak/abogen](https://github.com/denizsafak/abogen)
-- [quint-co/quint](https://github.com/quint-co/quint)
-- [yshavit/mdq](https://github.com/yshavit/mdq)
 - [PyCQA/flake8-bugbear](https://github.com/PyCQA/flake8-bugbear)
-- [aio-libs/aiomysql](https://github.com/aio-libs/aiomysql)
 - [happycola233/tchMaterial-parser](https://github.com/happycola233/tchMaterial-parser)
 <!-- LATEST_PRS:END -->
 

@@ -14,33 +14,26 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 
 ---
 
-## 01 / REPAIR LOG
+## 01 / PULL REQUESTS
 
-### Selected open-source contributions
+### Latest upstream PRs
 
-Merged and open pull requests to real AI / agent projects.
-
-| Project | PR | Status | What it does |
-| --- | :---: | :---: | --- |
-| [Mai-with-u/MaiBot](https://github.com/Mai-with-u/MaiBot/pull/2690) | #2690 | ✅ Merged | Fix Chinese paired-quote sentence splitting in replies |
-| [PyCQA/flake8-bugbear](https://github.com/PyCQA/flake8-bugbear/pull/787) | #787 | ✅ Merged | B902: relax canonical first-argument names |
-| [happycola233/tchMaterial-parser](https://github.com/happycola233/tchMaterial-parser/pull/110) | #110 | ✅ Merged | UI toggle for textbook audio download |
-| [traceloop/openllmetry](https://github.com/traceloop/openllmetry/pull/5008) | #5008 | 🟡 Open | Normalize `tool_calls` to dicts in Groq emitted events |
-| [executeautomation/mcp-playwright](https://github.com/executeautomation/mcp-playwright/pull/262) | #262 | 🟡 Open | Generate runnable Playwright specs for recorded sessions |
-| [miurla/morphic](https://github.com/miurla/morphic/pull/1162) | #1162 | 🟡 Open | Normalize URL and trailing-dot domain filters |
-
-<details>
-<summary><b>More open PRs（7）</b></summary>
-
-- [oumi-ai/oumi](https://github.com/oumi-ai/oumi/pull/2852) `#2852` — Keep missing nested placeholders intact when resolving templates
-- [icip-cas/PPTAgent](https://github.com/icip-cas/PPTAgent/pull/270) `#270` — Count slides from presentation slide list in `pptx_info`
-- [denizsafak/abogen](https://github.com/denizsafak/abogen/pull/247) `#247` — Keep chapter splitting options when converting from the queue
-- [quint-co/quint](https://github.com/quint-co/quint/pull/2156) `#2156` — Authenticate evaluator release fetches and surface HTTP error reasons
-- [yshavit/mdq](https://github.com/yshavit/mdq/pull/465) `#465` — Return a selection error instead of panicking on oversized text matchers
-- [aio-libs/aiomysql](https://github.com/aio-libs/aiomysql/pull/1131) `#1131` — Fix `executemany` bulk insert regex when `VALUES` has no trailing space
-- [jeremylongshore/tons-of-skills-marketplace](https://github.com/jeremylongshore/tons-of-skills-marketplace/pull/2042) `#2042` — Return report from `validate()` in validator-schema
-
-</details>
+<!-- LATEST_PRS:START -->
+| Project | PR |
+| --- | :---: |
+| [neuml/txtai](https://github.com/neuml/txtai/pull/2126) | [#2126](https://github.com/neuml/txtai/pull/2126) |
+| [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go/pull/1656) | [#1656](https://github.com/mark3labs/mcp-go/pull/1656) |
+| [huggingface/candle](https://github.com/huggingface/candle/pull/4361) | [#4361](https://github.com/huggingface/candle/pull/4361) |
+| [theagentrouter/agent-router](https://github.com/theagentrouter/agent-router/pull/3415) | [#3415](https://github.com/theagentrouter/agent-router/pull/3415) |
+| [docling-project/docling](https://github.com/docling-project/docling/pull/6367) | [#6367](https://github.com/docling-project/docling/pull/6367) |
+| [modelcontextprotocol/rust-sdk](https://github.com/modelcontextprotocol/rust-sdk/pull/1792) | [#1792](https://github.com/modelcontextprotocol/rust-sdk/pull/1792) |
+| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI/pull/11606) | [#11606](https://github.com/crewAIInc/crewAI/pull/11606) |
+| [trpc-group/trpc-agent-go](https://github.com/trpc-group/trpc-agent-go/pull/2935) | [#2935](https://github.com/trpc-group/trpc-agent-go/pull/2935) |
+| [qdrant/qdrant](https://github.com/qdrant/qdrant/pull/12418) | [#12418](https://github.com/qdrant/qdrant/pull/12418) |
+| [trpc-group/trpc-agent-go](https://github.com/trpc-group/trpc-agent-go/pull/2933) | [#2933](https://github.com/trpc-group/trpc-agent-go/pull/2933) |
+| [tbphp/gpt-load](https://github.com/tbphp/gpt-load/pull/1089) | [#1089](https://github.com/tbphp/gpt-load/pull/1089) |
+| [bytedance/deer-flow](https://github.com/bytedance/deer-flow/pull/9926) | [#9926](https://github.com/bytedance/deer-flow/pull/9926) |
+<!-- LATEST_PRS:END -->
 
 ---
 

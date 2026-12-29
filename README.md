@@ -14,25 +14,49 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 
 ---
 
-## 01 / PULL REQUESTS
+## 01 / OPEN SOURCE
 
-### Latest upstream PRs
+### Projects I've contributed to
 
 <!-- LATEST_PRS:START -->
-| Project | PR |
-| --- | :---: |
-| [neuml/txtai](https://github.com/neuml/txtai/pull/2126) | [#2126](https://github.com/neuml/txtai/pull/2126) |
-| [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go/pull/1656) | [#1656](https://github.com/mark3labs/mcp-go/pull/1656) |
-| [huggingface/candle](https://github.com/huggingface/candle/pull/4361) | [#4361](https://github.com/huggingface/candle/pull/4361) |
-| [theagentrouter/agent-router](https://github.com/theagentrouter/agent-router/pull/3415) | [#3415](https://github.com/theagentrouter/agent-router/pull/3415) |
-| [docling-project/docling](https://github.com/docling-project/docling/pull/6367) | [#6367](https://github.com/docling-project/docling/pull/6367) |
-| [modelcontextprotocol/rust-sdk](https://github.com/modelcontextprotocol/rust-sdk/pull/1792) | [#1792](https://github.com/modelcontextprotocol/rust-sdk/pull/1792) |
-| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI/pull/11606) | [#11606](https://github.com/crewAIInc/crewAI/pull/11606) |
-| [trpc-group/trpc-agent-go](https://github.com/trpc-group/trpc-agent-go/pull/2935) | [#2935](https://github.com/trpc-group/trpc-agent-go/pull/2935) |
-| [qdrant/qdrant](https://github.com/qdrant/qdrant/pull/12418) | [#12418](https://github.com/qdrant/qdrant/pull/12418) |
-| [trpc-group/trpc-agent-go](https://github.com/trpc-group/trpc-agent-go/pull/2933) | [#2933](https://github.com/trpc-group/trpc-agent-go/pull/2933) |
-| [tbphp/gpt-load](https://github.com/tbphp/gpt-load/pull/1089) | [#1089](https://github.com/tbphp/gpt-load/pull/1089) |
-| [bytedance/deer-flow](https://github.com/bytedance/deer-flow/pull/9926) | [#9926](https://github.com/bytedance/deer-flow/pull/9926) |
+**AI Agents & MCP**
+
+- [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go)
+- [theagentrouter/agent-router](https://github.com/theagentrouter/agent-router)
+- [modelcontextprotocol/rust-sdk](https://github.com/modelcontextprotocol/rust-sdk)
+- [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI)
+- [trpc-group/trpc-agent-go](https://github.com/trpc-group/trpc-agent-go)
+- [bytedance/deer-flow](https://github.com/bytedance/deer-flow)
+- [aaif-goose/goose](https://github.com/aaif-goose/goose)
+- [charmbracelet/crush](https://github.com/charmbracelet/crush)
+- [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill)
+- [executeautomation/mcp-playwright](https://github.com/executeautomation/mcp-playwright)
+- [Mai-with-u/MaiBot](https://github.com/Mai-with-u/MaiBot)
+- [oumi-ai/oumi](https://github.com/oumi-ai/oumi)
+- [icip-cas/PPTAgent](https://github.com/icip-cas/PPTAgent)
+- [jeremylongshore/tons-of-skills-marketplace](https://github.com/jeremylongshore/tons-of-skills-marketplace)
+
+**AI / LLM Infrastructure**
+
+- [neuml/txtai](https://github.com/neuml/txtai)
+- [huggingface/candle](https://github.com/huggingface/candle)
+- [docling-project/docling](https://github.com/docling-project/docling)
+- [qdrant/qdrant](https://github.com/qdrant/qdrant)
+- [tbphp/gpt-load](https://github.com/tbphp/gpt-load)
+- [QuantumNous/new-api](https://github.com/QuantumNous/new-api)
+- [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt)
+- [router-for-me/CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)
+- [traceloop/openllmetry](https://github.com/traceloop/openllmetry)
+- [miurla/morphic](https://github.com/miurla/morphic)
+
+**Developer Tools**
+
+- [denizsafak/abogen](https://github.com/denizsafak/abogen)
+- [quint-co/quint](https://github.com/quint-co/quint)
+- [yshavit/mdq](https://github.com/yshavit/mdq)
+- [PyCQA/flake8-bugbear](https://github.com/PyCQA/flake8-bugbear)
+- [aio-libs/aiomysql](https://github.com/aio-libs/aiomysql)
+- [happycola233/tchMaterial-parser](https://github.com/happycola233/tchMaterial-parser)
 <!-- LATEST_PRS:END -->
 
 ---

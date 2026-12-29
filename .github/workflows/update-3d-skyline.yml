@@ -63,12 +63,11 @@ jobs:
         run: |
           python tools/skyline3d/update.py
 
-      - name: Refresh latest upstream PRs in README
+      - name: Refresh contributed projects in README
         env:
           PROFILE_3D_TOKEN: ${{ secrets.PROFILE_3D_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USER: ${{ github.repository_owner }}
-          LATEST_PR_LIMIT: '12'
         run: |
           python tools/profile/update_prs.py
 

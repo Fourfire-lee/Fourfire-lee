@@ -51,6 +51,7 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 
 **Developer Tools**
 
+- [Fourfire-lee/profile-lab](https://github.com/Fourfire-lee/profile-lab)
 - [denizsafak/abogen](https://github.com/denizsafak/abogen)
 - [quint-co/quint](https://github.com/quint-co/quint)
 - [yshavit/mdq](https://github.com/yshavit/mdq)

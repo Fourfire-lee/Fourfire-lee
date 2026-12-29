@@ -21,6 +21,7 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 <!-- LATEST_PRS:START -->
 **AI Agents & MCP**
 
+- [runkids/skillshare](https://github.com/runkids/skillshare)
 - [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go)
 - [bytedance/deer-flow](https://github.com/bytedance/deer-flow)
 - [Mai-with-u/MaiBot](https://github.com/Mai-with-u/MaiBot)

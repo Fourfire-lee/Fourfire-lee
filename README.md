@@ -21,6 +21,8 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 <!-- LATEST_PRS:START -->
 **AI Agents & MCP**
 
+- [sattyamjjain/agent-audit-kit](https://github.com/sattyamjjain/agent-audit-kit)
+- [chunkhound/chunkhound](https://github.com/chunkhound/chunkhound)
 - [runkids/skillshare](https://github.com/runkids/skillshare)
 - [fastcrw/crw](https://github.com/fastcrw/crw)
 - [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go)

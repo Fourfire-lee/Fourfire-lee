@@ -22,6 +22,7 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 **AI Agents & MCP**
 
 - [runkids/skillshare](https://github.com/runkids/skillshare)
+- [fastcrw/crw](https://github.com/fastcrw/crw)
 - [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go)
 - [bytedance/deer-flow](https://github.com/bytedance/deer-flow)
 - [Mai-with-u/MaiBot](https://github.com/Mai-with-u/MaiBot)
@@ -34,6 +35,7 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 
 **Developer Tools**
 
+- [yshavit/mdq](https://github.com/yshavit/mdq)
 - [PyCQA/flake8-bugbear](https://github.com/PyCQA/flake8-bugbear)
 - [happycola233/tchMaterial-parser](https://github.com/happycola233/tchMaterial-parser)
 <!-- LATEST_PRS:END -->

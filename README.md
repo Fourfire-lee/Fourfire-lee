@@ -22,6 +22,7 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 **AI Agents & MCP**
 
 - [runkids/skillshare](https://github.com/runkids/skillshare)
+- [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service)
 - [fastcrw/crw](https://github.com/fastcrw/crw)
 - [sattyamjjain/agent-audit-kit](https://github.com/sattyamjjain/agent-audit-kit)
 - [chunkhound/chunkhound](https://github.com/chunkhound/chunkhound)

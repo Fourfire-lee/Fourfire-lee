@@ -21,8 +21,8 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 <!-- LATEST_PRS:START -->
 **AI Agents & MCP**
 
-- [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill)
 - [runkids/skillshare](https://github.com/runkids/skillshare)
+- [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill)
 - [sattyamjjain/agent-audit-kit](https://github.com/sattyamjjain/agent-audit-kit)
 - [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor)
 - [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service)
@@ -38,6 +38,7 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 **AI / LLM Infrastructure**
 
 - [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router)
+- [neuml/txtai](https://github.com/neuml/txtai)
 - [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt)
 - [miurla/morphic](https://github.com/miurla/morphic)
 

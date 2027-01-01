@@ -21,6 +21,7 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 <!-- LATEST_PRS:START -->
 **AI Agents & MCP**
 
+- [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill)
 - [runkids/skillshare](https://github.com/runkids/skillshare)
 - [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service)
 - [fastcrw/crw](https://github.com/fastcrw/crw)
@@ -35,6 +36,7 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 
 **AI / LLM Infrastructure**
 
+- [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router)
 - [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt)
 - [miurla/morphic](https://github.com/miurla/morphic)
 

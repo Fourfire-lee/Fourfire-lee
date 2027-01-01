@@ -23,9 +23,10 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 
 - [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill)
 - [runkids/skillshare](https://github.com/runkids/skillshare)
+- [sattyamjjain/agent-audit-kit](https://github.com/sattyamjjain/agent-audit-kit)
+- [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor)
 - [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service)
 - [fastcrw/crw](https://github.com/fastcrw/crw)
-- [sattyamjjain/agent-audit-kit](https://github.com/sattyamjjain/agent-audit-kit)
 - [chunkhound/chunkhound](https://github.com/chunkhound/chunkhound)
 - [Mesh-LLM/mesh-llm](https://github.com/Mesh-LLM/mesh-llm)
 - [mvanhorn/cli-printing-press](https://github.com/mvanhorn/cli-printing-press)

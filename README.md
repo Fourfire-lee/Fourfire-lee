@@ -37,6 +37,7 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 
 **AI / LLM Infrastructure**
 
+- [vitali87/code-graph-rag](https://github.com/vitali87/code-graph-rag)
 - [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router)
 - [neuml/txtai](https://github.com/neuml/txtai)
 - [mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt)
@@ -46,7 +47,6 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 
 - [k8sgpt-ai/k8sgpt](https://github.com/k8sgpt-ai/k8sgpt)
 - [yshavit/mdq](https://github.com/yshavit/mdq)
-- [PyCQA/flake8-bugbear](https://github.com/PyCQA/flake8-bugbear)
 <!-- LATEST_PRS:END -->
 
 ---

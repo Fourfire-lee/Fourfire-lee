@@ -47,7 +47,6 @@ Working across **Python · TypeScript · Go** — contributing fixes and small f
 - [k8sgpt-ai/k8sgpt](https://github.com/k8sgpt-ai/k8sgpt)
 - [yshavit/mdq](https://github.com/yshavit/mdq)
 - [PyCQA/flake8-bugbear](https://github.com/PyCQA/flake8-bugbear)
-- [happycola233/tchMaterial-parser](https://github.com/happycola233/tchMaterial-parser)
 <!-- LATEST_PRS:END -->
 
 ---
